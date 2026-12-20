@@ -6,7 +6,9 @@ sujet, que chacun peut lire, interroger avec son agent et compléter.
 ## Trouver une réponse
 
 Parcourir [INDEX.md](INDEX.md), ou ouvrir ce dépôt dans son éditeur et poser la
-question à l'agent. [AGENTS.md](AGENTS.md) lui indique comment chercher et
+question à l'agent. Les fiches propres à une brique du produit sont dans
+[briques/](briques/README.md), le transverse à la racine ; ce qui est prévu mais
+pas encore livré est dans `chantiers/`, jamais mêlé à l'existant. [AGENTS.md](AGENTS.md) lui indique comment chercher et
 comment citer ses sources.
 
 Pour interroger la base depuis un autre dépôt, la cloner à côté, l'ajouter au
@@ -68,6 +70,8 @@ Dans tous les cas, chercher dans le tableau ce qui **manque** avant de répondre
 « oui » : le relecteur de la merge request ne pourra pas le voir.
 
 ## Avant d'ouvrir la base à l'équipe
+
+Déclarer les briques du produit dans [briques/README.md](briques/README.md).
 
 Supprimer `exemples/` et sa mention ci-dessus dès que de vraies fiches peuvent
 servir de référence : un agent qui cherche par mots-clés peut tomber dessus.

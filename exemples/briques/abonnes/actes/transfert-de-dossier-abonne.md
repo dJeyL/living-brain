@@ -14,7 +14,7 @@ change de rattachement ; ses prêts en cours restent à rendre là où il les a 
 - [constaté] Un transfert est refusé tant qu'une amende est impayée.
   Source : dépôt `abonnes-api`, `transfert/regles.py`
 - [décidé] Les réservations sont annulées, pas transférées.
-  Source : [décision du 2026-03-04](../decisions/2026-03-04-reservations-annulees-au-transfert.md)
+  Source : [décision du 2026-03-04](../../../decisions/2026-03-04-reservations-annulees-au-transfert.md)
 - [rapporté] Les abonnés mineurs passent toujours par l'accueil.
   Source : conversation avec un Proxy PO, 2026-12-10
 
@@ -39,3 +39,4 @@ change de rattachement ; ses prêts en cours restent à rendre là où il les a 
 ## Voir aussi
 
 - [Transfert bloqué en attente d'accord](../exploitation/transfert-bloque-en-attente-d-accord.md)
+- Chantier : [Transfert en ligne](../../../chantiers/transfert-en-ligne.md)

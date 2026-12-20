@@ -10,6 +10,7 @@ Seule source des dossiers d'abonnés. Elle ne gère ni les prêts ni les amendes
 qu'elle interroge ailleurs.
 
 - Dépôt : `abonnes-api`
+- Déploiement : deux instances, derrière la passerelle d'API du réseau
 - Dépend de : `prets-api`, `amendes-api`
 - Utilisé par : le site des abonnés, l'application d'accueil
 
@@ -28,3 +29,4 @@ d'en changer le format.
 ## Voir aussi
 
 - [Transfert de dossier abonné](../actes/transfert-de-dossier-abonne.md)
+- Chantier : [Transfert en ligne](../../../chantiers/transfert-en-ligne.md)

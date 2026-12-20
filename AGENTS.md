@@ -5,19 +5,29 @@ Ces règles valent pour les agents comme pour les humains.
 
 ## Répondre à une question
 
-1. Lire `INDEX.md`, puis ouvrir les fiches dont le résumé touche à la question.
-   Si aucune ne convient, chercher par mots-clés dans les fiches et dans
+1. Lire `INDEX.md`, puis ouvrir les fiches dont le résumé touche à la question,
+   dans la section de la brique concernée et dans « Transverse ». Si aucune ne
+   convient, chercher par mots-clés dans les fiches et dans
    `glossaire.md`, avec au moins un synonyme.
 2. Répondre à partir des fiches et citer leur chemin.
 3. Signaler le statut d'un fait quand il n'est ni constaté ni décidé, et toute
    contradiction notée dans « À trancher ».
 4. Si la base ne répond pas, le dire : « ce n'est pas documenté ». Une
    hypothèse reste possible, à condition d'être présentée comme telle.
+5. Ne jamais décrire le fonctionnement actuel à partir d'une fiche de
+   `chantiers/` : elle dit ce qui est prévu. Si un chantier ouvert touche la
+   question, le signaler avec son état.
 
 `exemples/` est fictif et `modeles/` est vide de faits : ne jamais s'en servir
 pour répondre.
 
 ## Où ranger
+
+Le produit est découpé en briques, déclarées dans `briques/README.md`. Une
+fiche propre à une brique va dans `briques/<brique>/<dossier>/`, une fiche qui
+en concerne plusieurs ou aucune dans `<dossier>/` à la racine. En cas de doute,
+la brique est celle dont le dépôt porte le comportement décrit. Une brique
+absente du tableau y est déclarée avant sa première fiche.
 
 | Dossier | Une fiche par | Contenu |
 |---|---|---|
@@ -27,6 +37,7 @@ pour répondre.
 | `exploitation/` | symptôme | diagnostic, remède |
 | `organisation/` | équipe ou sujet | rôle, canal de contact |
 | `decisions/` | décision | choix, motif, conséquences |
+| `chantiers/` | chantier engagé | objectif, périmètre, état, fiches touchées |
 | `a-trier/` | sujet inclassable | à ranger plus tard par un humain |
 
 Un fait a une seule place ; les autres fiches y renvoient par un lien. Un terme
@@ -75,11 +86,35 @@ Dans la section « Faits », une puce par fait, avec son statut et sa source :
   l'ancienne un lien vers elle.
 - Une question sans réponse va dans « Questions ouvertes » de la fiche.
 
+## Chantiers
+
+Un chantier est un changement engagé : il a un porteur (équipe ou rôle) et une
+trace (epic, décision, compte rendu). Une idée sans porteur n'en est pas un.
+
+| État (`etat`) | Sens | Revérifier après |
+|---|---|---|
+| `envisagé` | engagé, pas commencé | 90 jours |
+| `en spécification` | contours en discussion : la fiche bouge encore | 30 jours |
+| `en développement` | contours arrêtés, réalisation en cours | 60 jours |
+| `livré` | en production | — |
+| `abandonné` | arrêté | — |
+
+- Les faits d'un chantier décrivent le futur : même `[décidé]`, ils ne disent
+  rien du produit d'aujourd'hui, et n'entrent pas dans les fiches de l'existant.
+  Une décision prise pour un chantier a sa fiche dans `decisions/`.
+- Tant que le chantier est ouvert, chaque fiche de sa section « Fiches
+  touchées » le cite dans « Voir aussi ».
+- À la livraison, revérifier chaque fait sur le produit livré et le reporter en
+  `[constaté]` dans les fiches de l'existant ; puis passer à `livré` et remplir
+  « Clôture ». Un chantier abandonné garde sa fiche, avec son motif dans
+  « Clôture ».
+
 ## Avant de committer
 
-- `INDEX.md` contient une ligne par fiche, triée par chemin dans la section de
-  son dossier : `- [titre](chemin) — resume`, les deux textes recopiés de
-  l'en-tête.
+- `INDEX.md` contient une ligne par fiche, triée par chemin, sous sa brique
+  (ou « Transverse ») et son dossier : `- [titre](chemin) — resume`, les deux
+  textes recopiés de l'en-tête. Pour un chantier, l'état précède le résumé
+  entre parenthèses.
 - `python3 outils/base.py --index` l'écrit, et contrôle toute la base. Sans
   accès à un terminal, ajouter la ligne à la main ; la première d'une section
   remplace « Aucune fiche. ».

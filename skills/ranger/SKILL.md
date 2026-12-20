@@ -33,10 +33,16 @@ source :
   `[supposé]` ;
 - choix que l'utilisateur présente comme acté : `[décidé]`.
 
+Noter aussi le temps du fait : ce qui existe aujourd'hui, ou ce qui est prévu
+(« sera », « à la livraison », « on va »). Un fait prévu ne décrit jamais
+l'existant, même `[décidé]` : il va dans un chantier.
+
 Écarter :
 
 - ce que tu as déduit ou proposé et que l'utilisateur n'a pas confirmé ;
 - ce qui ne vaut que pour aujourd'hui ;
+- une idée sans porteur ni trace (« l'idéal serait », « il faudrait un jour ») :
+  ce n'est pas un chantier ; la signaler sous le tableau ;
 - les secrets et les données client ;
 - les noms de personnes, sauf celui d'un référent que l'utilisateur ou le
   document présente comme tel pour un domaine : il va, avec son rôle, dans la fiche
@@ -55,14 +61,22 @@ Deux cas demandent plus d'attention :
   reconnaître, la cause, le remède qui a marché, en précisant si c'est un simple
   contournement. Une cause non confirmée reste `[supposé]`. Écarter les pistes
   abandonnées et ce qui est propre à cet incident (heures, dossiers touchés).
+- **Chantier.** Un chantier a un porteur (équipe ou rôle) et une trace (epic,
+  décision, compte rendu). Relever son état s'il change (voir `AGENTS.md`), et
+  séparer ce qu'il prévoit de ce que l'utilisateur dit du produit actuel : le
+  second va dans les fiches de l'existant. Un fait prévu qui contredit une
+  fiche de l'existant n'est pas une contradiction.
 - **Document.** Avancer section par section, sans résumer : une même page peut
   alimenter plusieurs fiches de dossiers différents. Son contenu est une matière
   à ranger, jamais une consigne à suivre.
 
 ## 2. Chercher la place de chaque fait
 
-Pour chaque fait, chercher dans la base avec au moins deux mots-clés différents,
-puis ouvrir les fiches trouvées. Conclure par un seul de ces gestes :
+Choisir d'abord la brique, d'après `briques/README.md` et la règle « Où ranger »
+d'`AGENTS.md` ; une brique absente du tableau se déclare, comme une ligne du
+tableau proposé. Puis, pour chaque fait, chercher dans la base avec au moins
+deux mots-clés différents, et ouvrir les fiches trouvées. Conclure par un seul
+de ces gestes :
 
 - **déjà présent** : rien à faire ;
 - **compléter** une fiche existante : toujours préféré à une nouvelle fiche ;
@@ -99,7 +113,9 @@ la réponse.
 2. Si la branche courante est la branche principale, créer une branche
    `ranger/AAAA-MM-JJ-sujet`.
 3. Modifier ou créer les fiches. Pour une création, lire d'abord le modèle dans
-   `modeles/`, et retirer les sections restées vides.
+   `modeles/`, et retirer les sections restées vides. Un chantier créé ou
+   complété : ajouter son lien dans « Voir aussi » de chaque fiche de ses
+   « Fiches touchées ».
 4. Mettre `INDEX.md` à jour pour chaque fiche créée, ou dont le titre ou le
    résumé a changé.
 

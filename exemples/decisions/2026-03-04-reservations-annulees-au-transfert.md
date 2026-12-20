@@ -24,4 +24,4 @@ Le message de confirmation doit lister les réservations annulées.
 
 ## Voir aussi
 
-- [Transfert de dossier abonné](../actes/transfert-de-dossier-abonne.md)
+- [Transfert de dossier abonné](../briques/abonnes/actes/transfert-de-dossier-abonne.md)
