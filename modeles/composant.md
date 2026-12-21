@@ -18,6 +18,8 @@ Ce que fait le composant, et ce qu'il ne fait pas.
 - [constaté] …
   Source : …
 
+## À trancher
+
 ## Si on le modifie
 
 Ce qui peut casser ailleurs, et comment le vérifier.

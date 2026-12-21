@@ -17,4 +17,6 @@ verifie_le: AAAA-MM-JJ
 - [rapporté] …
   Source : …
 
+## À trancher
+
 ## Voir aussi

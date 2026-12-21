@@ -39,8 +39,24 @@ AGE_MAX_JOURS = 180
 NOM = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*\.md")
 NOM_DECISION = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md")
 LIEN = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
-FAIT = re.compile(r"- \[(%s)\] \S" % "|".join(STATUTS))
+PUCE = re.compile(r"(?:[-*+]|\d+[.)]) ")
+SOUS_PUCE = re.compile(r"\s+(?:[-*+]|\d+[.)]) ")
+FAIT = re.compile(r"\s*(?:[-*+]|\d+[.)]) \[(%s)\] \S" % "|".join(STATUTS))
+# L'espace avant le deux-points peut manquer, ou être insécable.
+SOURCE = re.compile(r"Source[^\S\n]*:[^\S\n]*(?!…)\S")
+TITRES_CONTROLES = {"fait": "Faits", "faits": "Faits", "à trancher": "À trancher", "a trancher": "À trancher"}
+# Les .md admis à la racine ; tout autre serait absent de l'index sans qu'on le voie.
+FICHIERS_RACINE = ("AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "INDEX.md", "README.md", "glossaire.md")
+DOSSIERS_HORS_FICHES = ("a-trier", "modeles", "outils", "skills")
 BRIQUE = re.compile(r"\| *`([^`]+)` *\|([^|]*)\|")
+
+
+def sans_guillemets(valeur):
+    """La valeur sans les guillemets YAML qui l'entourent, s'il y en a."""
+    if len(valeur) >= 2 and valeur[0] == valeur[-1] and valeur[0] in "\"'":
+        guillemet, interieur = valeur[0], valeur[1:-1]
+        return interieur.replace("''", "'") if guillemet == "'" else interieur.replace('\\"', '"')
+    return valeur
 
 
 def lire_entete(texte):
@@ -52,7 +68,7 @@ def lire_entete(texte):
     for ligne in lignes[1 : lignes.index("---", 1)]:
         cle, deux_points, valeur = ligne.partition(":")
         if deux_points:
-            entete[cle.strip()] = valeur.strip()
+            entete[cle.strip()] = sans_guillemets(valeur.strip())
     return entete
 
 
@@ -78,17 +94,45 @@ def section(texte, titre):
     return "\n".join(gardees)
 
 
-def faits(texte):
-    """Les puces de premier niveau de la section « Faits », suites comprises."""
-    puces, dans_section = [], False
+def decouper(texte, debut):
+    """Les puces du texte dont la première ligne suit `debut`, suites comprises."""
+    puces = []
     for ligne in texte.splitlines():
-        if ligne.startswith("## "):
-            dans_section = ligne[3:].strip() == "Faits"
-        elif dans_section and ligne.startswith("- "):
+        if debut.match(ligne):
             puces.append(ligne)
-        elif dans_section and puces and ligne.strip():
+        elif puces and ligne.strip():
             puces[-1] += "\n" + ligne
     return puces
+
+
+def controler_fait(puce, nom):
+    """Un fait, ou une version « À trancher » : statut connu et source."""
+    debut = puce.splitlines()[0].strip()
+    if not FAIT.match(puce):
+        yield "%s sans statut connu : %s" % (nom, debut)
+    if not SOURCE.search(puce):
+        yield "%s sans source (« Source : … ») : %s" % (nom, debut)
+
+
+def controler_faits(texte):
+    """Les sections « Faits » et « À trancher »."""
+    for ligne in texte.splitlines():
+        titre = re.match(r"#+\s+(.*?)\s*$", ligne)
+        attendu = TITRES_CONTROLES.get(titre.group(1).casefold()) if titre else None
+        if attendu and ligne.rstrip() != "## " + attendu:
+            yield "titre « %s » : écrire « ## %s »" % (ligne.strip(), attendu)
+    for puce in decouper(section(texte, "Faits"), PUCE):
+        yield from controler_fait(puce, "fait")
+    a_trancher = section(texte, "À trancher")
+    points = decouper(a_trancher, PUCE)
+    if a_trancher.strip() and not points:
+        yield "« À trancher » sans puce : une par point, une sous-puce par version"
+    for point in points:
+        versions = decouper(point, SOUS_PUCE)
+        if len(versions) < 2:
+            yield "point à trancher sans deux versions : %s" % point.splitlines()[0]
+        for version in versions:
+            yield from controler_fait(version, "version à trancher")
 
 
 def cibles(fichier, texte):
@@ -150,12 +194,9 @@ def controler_fiche(fichier, dossier, texte, aujourdhui):
         elif not decision and age_max is not None and (aujourdhui - date).days > age_max:
             avertissements.append("non vérifiée depuis le %s" % valeur)
 
-    for puce in faits(texte):
-        debut = puce.splitlines()[0]
-        if not FAIT.match(debut):
-            erreurs.append("fait sans statut connu : %s" % debut)
-        if not re.search(r"Source : (?!…)\S", puce):
-            erreurs.append("fait sans source : %s" % debut)
+    erreurs += controler_faits(texte)
+    if not decision and not section(texte, "Faits").strip() and not section(texte, "À trancher").strip():
+        avertissements.append("aucun fait : ni statut ni source à contrôler")
     return erreurs, avertissements
 
 
@@ -200,8 +241,12 @@ def situer(relatif):
     base = ""
     if parties[0] == "exemples":
         base, parties = "exemples", parties[1:]
-    if not parties or parties[0] != "briques":
-        return base, None, (parties[0] if len(parties) > 1 else None), None
+    if parties[0] != "briques":
+        if len(parties) == 1:
+            connu = parties[0] in (("README.md",) if base else FICHIERS_RACINE)
+            return base, None, None, None if connu else "fichier hors d'un dossier de fiches"
+        connu = parties[0] in DOSSIERS or (not base and parties[0] in DOSSIERS_HORS_FICHES)
+        return base, None, parties[0], None if connu else "dossier inconnu : %s" % parties[0]
     if len(parties) == 2:
         probleme = None if parties[1] == "README.md" else "fichier hors d'une brique"
         return base, None, None, probleme
@@ -287,7 +332,8 @@ def controler(racine, aujourdhui):
             entete = lire_entete(texte) or {}
             if dossier == "chantiers" and ETATS.get(entete.get("etat"), 0) is not None:
                 trouvees += controler_renvois(fichier, texte)
-            avertissements += ["%s : %s" % (relatif, m) for m in a]
+            if base != "exemples":  # fictifs : rien à y revérifier
+                avertissements += ["%s : %s" % (relatif, m) for m in a]
             titre = (lire_entete(texte) or {}).get("titre", "").casefold()
             if titre and titre in titres:
                 trouvees.append("même titre que %s" % titres[titre])
@@ -298,7 +344,7 @@ def controler(racine, aujourdhui):
 
     index = racine / "INDEX.md"
     if not index.exists() or index.read_text(encoding="utf-8") != construire_index(racine):
-        erreurs.append("INDEX.md : pas à jour, lancer python3 outils/base.py --index")
+        erreurs.append("INDEX.md : pas à jour, lancer python3 outils/base.py --index, puis git add INDEX.md")
     return erreurs, avertissements
 
 

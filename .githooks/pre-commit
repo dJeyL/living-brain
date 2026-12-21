@@ -1,3 +1,11 @@
 #!/bin/sh
-# Contrôle l'arbre de travail, pas seulement ce qui est indexé.
-exec python3 outils/base.py
+# Contrôle ce qui va être committé, pas l'arbre de travail : une fiche ou un
+# INDEX.md modifié mais pas indexé passerait sinon inaperçu.
+set -e
+# Sous Windows, c'est souvent « python » ; « python3 » peut y être un leurre qui échoue.
+python=python3
+"$python" -c '' 2>/dev/null || python=python
+copie=$(mktemp -d)
+trap 'rm -rf "$copie"' EXIT
+git checkout-index --all --prefix="$copie/"
+"$python" "$copie/outils/base.py"

@@ -74,22 +74,41 @@ Dans la section « Faits », une puce par fait, avec son statut et sa source :
 | `[supposé]` | hypothèse, à confirmer |
 
 - Ne jamais relever un statut sans avoir fait la vérification.
-- `verifie_le` change quand les faits ont été revérifiés, pas quand la fiche est
-  reformulée.
+- Un fait existant que quelqu'un a vérifié depuis se confirme sur place : nouveau
+  statut, nouvelle source. Ce n'est pas une contradiction.
+- `verifie_le`, à la création, est la date de la source la plus ancienne : celle
+  du jour pour une conversation, celle de la page pour un document (celle du
+  jour si elle est inconnue, et la source le dit). Il change ensuite quand tous
+  les faits ont été revérifiés, pas quand la fiche est complétée ou reformulée.
+  Pour un chantier, un point d'avancement vaut vérification.
 - Un agent n'inscrit pas ses propres déductions comme des faits.
 
 ## Contradiction et doute
 
-- Un nouveau fait contredit la fiche : ne rien écraser. Écrire les deux versions
-  et leurs sources dans « À trancher ». Un humain choisit.
+- Un nouveau fait contredit la fiche : ne rien écraser. L'ancien fait quitte
+  « Faits » pour « À trancher », avec son statut et sa source, à côté du
+  nouveau. Un humain choisit :
+
+  ```markdown
+  ## À trancher
+
+  - Relance des demandes en erreur :
+    - [rapporté] Par le lot de nuit.
+      Source : guide d'exploitation, version de 2025
+    - [constaté] À la main seulement.
+      Source : dépôt `lots`, `relance.py`
+  ```
+
+- Une fois le point tranché, la version retenue revient dans « Faits » avec sa
+  source, et le point disparaît. L'historique git garde l'autre version.
 - Une décision ne se réécrit pas : en écrire une nouvelle, ajouter à
   l'ancienne un lien vers elle, et faire commencer son `resume` par « Remplacée
   le AAAA-MM-JJ. », à la date de la nouvelle, quitte à raccourcir la suite pour
   tenir en 160 caractères. Le reste de l'ancienne ne change pas.
 - Une décision qui en remplace une autre met à jour les faits `[décidé]` qui
   citaient l'ancienne : nouveau texte, source vers la nouvelle décision, sans
-  passer par « À trancher ». Un fait d'un autre statut qu'elle contredit reste
-  en place et va dans « À trancher » : le produit ne suit peut-être pas encore.
+  passer par « À trancher ». Un fait d'un autre statut qu'elle contredit va
+  dans « À trancher », face à elle : le produit ne suit peut-être pas encore.
   Si elle ne vaut que pour un chantier, les fiches de l'existant ne changent
   pas.
 - Une question sans réponse va dans « Questions ouvertes » de la fiche.
@@ -123,7 +142,8 @@ trace (epic, décision, compte rendu). Une idée sans porteur n'en est pas un.
   (ou « Transverse ») et son dossier : `- [titre](chemin) — resume`, les deux
   textes recopiés de l'en-tête. Pour un chantier, l'état précède le résumé
   entre parenthèses.
-- `python3 outils/base.py --index` l'écrit, et contrôle toute la base. Sans
-  accès à un terminal, ajouter la ligne à la main ; la première d'une section
-  remplace « Aucune fiche. ».
+- `python3 outils/base.py --index` (`python` sous Windows) l'écrit, et
+  contrôle toute la base. Ajouter ensuite `INDEX.md` au commit : le hook
+  contrôle ce qui est committé. Sans accès à un terminal, ajouter la ligne à la
+  main ; la première d'une section remplace « Aucune fiche. ».
 - Travailler sur une branche ; un humain relit la merge request.

@@ -55,7 +55,7 @@ Marie m'a confirmé que l'équipe Référentiel purge la table le lundi. » À r
 - `[supposé]` Le lot de nuit relance les demandes en erreur.
 - `[rapporté]` L'équipe Référentiel purge la table le lundi.
 
-Deux cas demandent plus d'attention :
+Trois cas demandent plus d'attention :
 
 - **Problème en production.** Garder ce qui resservira : le symptôme, comment le
   reconnaître, la cause, le remède qui a marché, en précisant si c'est un simple
@@ -79,9 +79,12 @@ deux mots-clés différents, et ouvrir les fiches trouvées. Conclure par un seu
 de ces gestes :
 
 - **déjà présent** : rien à faire ;
-- **compléter** une fiche existante : toujours préféré à une nouvelle fiche ;
-- **contredit** une fiche : garder l'ancien fait et prévoir les deux versions
-  dans « À trancher » ;
+- **confirmer** un fait existant, si la source apporte la vérification qui lui
+  manquait : nouveau statut et nouvelle source, au même endroit ;
+- **compléter** une fiche existante : toujours préféré à une nouvelle fiche. Une
+  version déjà dans « À trancher » se complète d'une source, sans trancher ;
+- **contredit** une fiche : l'ancien fait passe de « Faits » à « À trancher »,
+  avec son statut et sa source, à côté du nouveau ;
 - **remplacer** un fait `[décidé]`, seulement si une nouvelle décision remplace
   celle qu'il cite : voir « Contradiction et doute » dans `AGENTS.md` ;
 - **créer** une fiche, si aucune ne traite le sujet ;
@@ -95,8 +98,8 @@ information sur le produit doit se trouver dans le relevé ou parmi ce qui est
 écarté. Compléter le relevé, et chercher la place des faits ajoutés (étape 2).
 
 Présenter un tableau : fait, statut, geste, fiche. Mettre les contradictions en
-premier, puis les remplacements, avec l'ancien texte et le nouveau. Ajouter sous
-le tableau :
+premier, puis les remplacements et les confirmations, avec l'ancien texte et le
+nouveau. Ajouter sous le tableau :
 
 - ce qui a été écarté et pourrait surprendre ;
 - les faits retrouvés à la vérification, ou « aucun » ;
@@ -116,16 +119,19 @@ la réponse.
 2. Si la branche courante est la branche principale, créer une branche
    `ranger/AAAA-MM-JJ-sujet`.
 3. Modifier ou créer les fiches. Pour une création, lire d'abord le modèle dans
-   `modeles/`, et retirer les sections restées vides. Un chantier créé ou
+   `modeles/`, et retirer les sections restées vides. Une brique nouvelle :
+   l'ajouter au tableau de `briques/README.md`. Un chantier créé ou
    complété : ajouter son lien dans « Voir aussi » de chaque fiche de ses
    « Fiches touchées ». Une décision remplacée : lui ajouter le lien vers la
    nouvelle et le préfixe de son `resume`, sans toucher au reste.
-4. Mettre `INDEX.md` à jour pour chaque fiche créée, ou dont le titre ou le
-   résumé a changé.
+4. Régénérer `INDEX.md` avec `python3 outils/base.py --index` (`python` sous
+   Windows). Sans terminal, le mettre à jour à la main pour chaque fiche créée, ou
+   dont le titre, le résumé ou l'état a changé, et pour chaque brique déclarée.
 
 ## 5. Faire relire
 
-1. Indexer les fichiers touchés, et eux seuls, puis afficher le diff de l'index.
+1. Indexer les fichiers touchés, `INDEX.md` compris, et eux seuls, puis
+   afficher le diff de l'index.
 2. Résumer ce qui a changé en une phrase par fiche, et demander l'accord pour
    committer.
 3. Après accord, committer. Si le contrôle de la base refuse le commit, corriger

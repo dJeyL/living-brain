@@ -13,6 +13,8 @@ verifie_le: AAAA-MM-JJ
 - [constaté] …
   Source : …
 
+## À trancher
+
 ## Statuts
 
 | Statut | Sens | Qui ou quoi le fait avancer |

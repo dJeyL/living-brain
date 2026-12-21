@@ -16,6 +16,8 @@ verifie_le: AAAA-MM-JJ
 - [constaté] …
   Source : …
 
+## À trancher
+
 ## Quand il tombe
 
 Ce que voit l'utilisateur, ce qui se rattrape seul, ce qu'il faut rejouer.

@@ -6,10 +6,12 @@ sujet, que chacun peut lire, interroger avec son agent et compléter.
 ## Trouver une réponse
 
 Parcourir [INDEX.md](INDEX.md), ou ouvrir ce dépôt dans son éditeur et poser la
-question à l'agent. Les fiches propres à une brique du produit sont dans
-[briques/](briques/README.md), le transverse à la racine ; ce qui est prévu mais
-pas encore livré est dans `chantiers/`, jamais mêlé à l'existant. [AGENTS.md](AGENTS.md) lui indique comment chercher et
+question à l'agent : [AGENTS.md](AGENTS.md) lui indique comment chercher et
 comment citer ses sources.
+
+Les fiches propres à une brique du produit sont dans
+[briques/](briques/README.md), le transverse à la racine. Ce qui est prévu mais
+pas encore livré est dans `chantiers/`, jamais mêlé à l'existant.
 
 Pour interroger la base depuis un autre dépôt, la cloner à côté, l'ajouter au
 workspace VSCode, puis copier
@@ -31,13 +33,15 @@ nom de personne seulement pour un référent de son domaine, dans `organisation/
 
 ## Installer (une fois par clone)
 
-Python 3.9 ou plus, sans dépendance.
+Python 3.9 ou plus, sans dépendance. Sous Windows, la commande est souvent
+`python` au lieu de `python3` ; le hook essaie les deux.
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-Chaque commit passe alors par le contrôle, qu'on peut aussi lancer à la main :
+Chaque commit passe alors par le contrôle, qui porte sur ce qui est committé. On
+peut aussi le lancer à la main, sur les fichiers du disque :
 
 ```bash
 python3 outils/base.py            # contrôle la base, n'écrit rien

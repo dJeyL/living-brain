@@ -29,8 +29,10 @@ change de rattachement ; ses prêts en cours restent à rendre là où il les a 
 ## À trancher
 
 - Délai de réponse de la médiathèque d'arrivée :
-  - 5 jours ouvrés. Source : guide d'accueil, version de 2025
-  - 10 jours ouvrés. Source : conversation avec un agent d'accueil, 2026-12-10
+  - [rapporté] 5 jours ouvrés.
+    Source : guide d'accueil, version de 2025
+  - [rapporté] 10 jours ouvrés.
+    Source : conversation avec un agent d'accueil, 2026-12-10
 
 ## Questions ouvertes
 

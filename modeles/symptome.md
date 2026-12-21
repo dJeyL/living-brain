@@ -27,6 +27,8 @@ Escalade : équipe et canal, si le remède ne suffit pas.
 - [constaté] …
   Source : …
 
+## À trancher
+
 ## Questions ouvertes
 
 ## Voir aussi

@@ -25,6 +25,8 @@ Ce qui est prévu, pas ce qui existe.
 - [décidé] …
   Source : …
 
+## À trancher
+
 ## Questions ouvertes
 
 ## Fiches touchées
