@@ -82,8 +82,16 @@ Dans la section « Faits », une puce par fait, avec son statut et sa source :
 
 - Un nouveau fait contredit la fiche : ne rien écraser. Écrire les deux versions
   et leurs sources dans « À trancher ». Un humain choisit.
-- Une décision ne se réécrit pas : en écrire une nouvelle, et ajouter à
-  l'ancienne un lien vers elle.
+- Une décision ne se réécrit pas : en écrire une nouvelle, ajouter à
+  l'ancienne un lien vers elle, et faire commencer son `resume` par « Remplacée
+  le AAAA-MM-JJ. », à la date de la nouvelle, quitte à raccourcir la suite pour
+  tenir en 160 caractères. Le reste de l'ancienne ne change pas.
+- Une décision qui en remplace une autre met à jour les faits `[décidé]` qui
+  citaient l'ancienne : nouveau texte, source vers la nouvelle décision, sans
+  passer par « À trancher ». Un fait d'un autre statut qu'elle contredit reste
+  en place et va dans « À trancher » : le produit ne suit peut-être pas encore.
+  Si elle ne vaut que pour un chantier, les fiches de l'existant ne changent
+  pas.
 - Une question sans réponse va dans « Questions ouvertes » de la fiche.
 
 ## Chantiers

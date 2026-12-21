@@ -82,6 +82,8 @@ de ces gestes :
 - **compléter** une fiche existante : toujours préféré à une nouvelle fiche ;
 - **contredit** une fiche : garder l'ancien fait et prévoir les deux versions
   dans « À trancher » ;
+- **remplacer** un fait `[décidé]`, seulement si une nouvelle décision remplace
+  celle qu'il cite : voir « Contradiction et doute » dans `AGENTS.md` ;
 - **créer** une fiche, si aucune ne traite le sujet ;
 - **à trier**, si aucun dossier ne convient.
 
@@ -93,7 +95,8 @@ information sur le produit doit se trouver dans le relevé ou parmi ce qui est
 écarté. Compléter le relevé, et chercher la place des faits ajoutés (étape 2).
 
 Présenter un tableau : fait, statut, geste, fiche. Mettre les contradictions en
-premier. Ajouter sous le tableau :
+premier, puis les remplacements, avec l'ancien texte et le nouveau. Ajouter sous
+le tableau :
 
 - ce qui a été écarté et pourrait surprendre ;
 - les faits retrouvés à la vérification, ou « aucun » ;
@@ -115,7 +118,8 @@ la réponse.
 3. Modifier ou créer les fiches. Pour une création, lire d'abord le modèle dans
    `modeles/`, et retirer les sections restées vides. Un chantier créé ou
    complété : ajouter son lien dans « Voir aussi » de chaque fiche de ses
-   « Fiches touchées ».
+   « Fiches touchées ». Une décision remplacée : lui ajouter le lien vers la
+   nouvelle et le préfixe de son `resume`, sans toucher au reste.
 4. Mettre `INDEX.md` à jour pour chaque fiche créée, ou dont le titre ou le
    résumé a changé.
 
