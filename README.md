@@ -59,7 +59,11 @@ seconde commande.
 
    > La base de connaissances de l'équipe est dans `/chemin/vers/living-brain`.
    > Avant de répondre à une question sur le produit, lis son `AGENTS.md` et
-   > applique-le.
+   > applique-le. Les connaissances sur le produit sont tenues dans cette base,
+   > pas dans la mémoire de MIAOU.
+
+   La dernière phrase évite que MIAOU garde de son côté des souvenirs sur le
+   produit, qui doubleraient la base et finiraient par la contredire.
 
 3. Glisser [skills/ranger/SKILL.md](skills/ranger/SKILL.md) sur le panneau
    Skills, remplacer le chemin de la base dans le champ Contenu, enregistrer. Ne
